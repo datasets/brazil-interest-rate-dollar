@@ -38,7 +38,7 @@ rows = [dict(date=d, dollar_brl=f'{usd[d]:.4f}', selic_pct=f'{selic[d]:.2f}' if 
 steps, last = [], None
 for d in sd:
     if d > newest: break
-    if selic[d] != last: steps.append(dict(from_date=d, selic_pct=f'{selic[d]:.2f}', change=f'{selic[d] - last:+.2f}' if last is not None else '')); last = selic[d]
+    if selic[d] != last: steps.append(dict(from_date=d, selic_pct=f'{selic[d]:.2f}', change=f'{selic[d] - last:.2f}' if last is not None else '')); last = selic[d]
 assert len(steps) >= 162, len(steps)
 def write(name, new, key, slack):
     f = ROOT / 'data' / name; old = {r[key]: r for r in csv.DictReader(open(f))} if f.exists() else {}; now = {r[key]: r for r in new}

@@ -26,4 +26,4 @@ Banco Central do Brasil, [Selic target](https://dadosabertos.bcb.gov.br/dataset/
 
 ## Upkeep
 
-Updated Monday to Friday by a job that fetches and checks the new values. Figures quoted here and in the chart text are as of 24 December 2026.
+Updated daily, Monday to Friday, by a job that fetches and checks the new values. Figures quoted here and in the chart text are as of 24 December 2026.
