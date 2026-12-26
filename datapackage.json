@@ -1,7 +1,7 @@
 {
   "name": "brazil-interest-rate-dollar",
   "title": "Brazil Interest Rate (Selic) and Dollar Rate, Daily",
-  "description": "Brazil's interest rate reached 15% in June 2025, the highest since 2006. Five cuts in 2026 took it to 13.75% by December. The Selic rate since 1999 and the dollar in reais since 1994, daily.",
+  "description": "Brazil's interest rate reached 15% in June 2025, the highest since 2006. Five cuts in 2026 took it to 13.75% by September. The Selic rate since 1999 and the dollar in reais since 1994, daily.",
   "keywords": [
     "Selic rate",
     "Brazil interest rate",
@@ -112,7 +112,7 @@
   "views": [
     {
       "name": "selic",
-      "title": "Brazil's interest rate hit 15% in June 2025, the highest since 2006, and was 13.75% by December 2026",
+      "title": "Brazil's interest rate hit 15% in June 2025, the highest since 2006, and was cut to 13.75% by September 2026",
       "description": "The Selic rate set by Brazil's central bank, % a year, since March 1999. It was 45% at the start and 2% at its lowest, from August 2020 to March 2021. As of 24 December 2026.",
       "resources": [
         "daily"
@@ -303,7 +303,7 @@
           {
             "transform": [
               {
-                "filter": "datum.day == '2025-06-19'"
+                "filter": "datum.day == '2025-06-20'"
               },
               {
                 "calculate": "toNumber(datum.selic_pct)",
@@ -408,7 +408,7 @@
     },
     {
       "name": "dollar",
-      "title": "A dollar cost a record 6.21 reais on 2 January 2025, and 5.68 on 24 December 2026",
+      "title": "The central bank's dollar rate peaked at 6.21 reais in January 2025, and was 5.68 on 24 December 2026",
       "description": "Reais needed to buy one US dollar, each business day since the real began in July 1994. Not adjusted for inflation: prices in Brazil have risen a lot since 2002, so the peak of that year was worth far more.",
       "resources": [
         "daily"

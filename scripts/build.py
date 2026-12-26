@@ -21,7 +21,7 @@ D = {}
 for name, s in SERIES.items():
     f = ROOT / 'archive' / f'sgs-{s}.json.gz'
     if live:
-        rows = [r for a in range(1994, today.year + 1, 10) for r in get(s, a, min(a + 9, today.year))]
+        rows = [r for a in range(1994, today.year + (today.month > 1), 10) for r in get(s, a, min(a + 9, today.year))]
         f.write_bytes(gzip.compress(json.dumps(rows, separators=(',', ':')).encode(), 9, mtime=0))
     D[name] = {}
     for r in json.loads(gzip.decompress(f.read_bytes())):
@@ -40,6 +40,8 @@ for d in sd:
     if d > newest: break
     if selic[d] != last: steps.append(dict(from_date=d, selic_pct=f'{selic[d]:.2f}', change=f'{selic[d] - last:.2f}' if last is not None else '')); last = selic[d]
 assert len(steps) >= 162, len(steps)
+f = ROOT / 'data' / 'daily.csv'
+if f.exists(): assert all(r['selic_pct'] == '' or float(r['selic_pct']) == selic[r['date']] for r in csv.DictReader(open(f))), 'a published policy rate has changed'
 def write(name, new, key, slack):
     f = ROOT / 'data' / name; old = {r[key]: r for r in csv.DictReader(open(f))} if f.exists() else {}; now = {r[key]: r for r in new}
     assert not set(old) - set(now) and sum(old[k] != now[k] for k in old) <= slack, ('published rows gone or rewritten', name)
